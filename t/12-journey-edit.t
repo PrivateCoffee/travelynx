@@ -124,87 +124,106 @@ my ( $success, $error ) = $t->app->journeys->add(
 ok( $success, "journeys->add" );
 is( $error, undef, "journeys->add" );
 
-$t->get_ok('/journey/1')->status_is(200)->content_like(qr{M.nster\(Westf\)Hbf})
-  ->content_like(qr{Gelsenkirchen Hbf})->content_like(qr{RE 11238})
-  ->content_like(qr{Linie 42})->content_like(qr{..:36})
-  ->content_like(qr{..:34})->content_like(qr{ca[.] 62 km})
-  ->content_like(qr{Luftlinie: 62 km})->content_like(qr{64 km/h})
-  ->content_like(qr{Huhu})->content_like(qr{Daten wurden manuell eingetragen});
-
-$t->post_ok(
-	'/journey/edit' => form => {
-		action     => 'edit',
-		journey_id => 1,
-	}
-);
-
-$t->status_is(200)->content_like(qr{M.nster\(Westf\)Hbf})
-  ->content_like(qr{Gelsenkirchen Hbf})->content_like(qr{RE 11238})
-  ->content_like(qr{Linie 42})->content_like(qr{16.10.2018 ..:36})
-  ->content_like(qr{16.10.2018 ..:34})->content_like(qr{Huhu});
-
-$csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
-
-$t->post_ok(
-	'/journey/edit' => form => {
-		action          => 'save',
-		journey_id      => 1,
-		csrf_token      => $csrf_token,
-		from_name       => 'Münster(Westf)Hbf',
-		to_name         => 'Gelsenkirchen Hbf',
-		sched_departure => '16.10.2018 17:36',
-		rt_departure    => '16.10.2018 17:36',
-		sched_arrival   => '16.10.2018 18:34',
-		rt_arrival      => '16.10.2018 18:34',
-	}
-);
-
-$t->status_is(302)->header_is( location => '/journey/1' );
-
-$t->get_ok('/journey/1')->status_is(200)->content_like(qr{M.nster\(Westf\)Hbf})
-  ->content_like(qr{Gelsenkirchen Hbf})->content_like(qr{RE 11238})
-  ->content_like(qr{Linie 42})->content_like(qr{..:36})
-  ->content_like(qr{..:34})->content_like(qr{ca[.] 62 km})
-  ->content_like(qr{Luftlinie: 62 km})->content_like(qr{64 km/h})
-  ->content_like(qr{Huhu})->content_like(qr{Daten wurden manuell eingetragen});
-
-$t->post_ok(
-	'/journey/edit' => form => {
-		action     => 'edit',
-		journey_id => 1,
-	}
-);
-
-$t->status_is(200)->content_like(qr{M.nster\(Westf\)Hbf})
-  ->content_like(qr{Gelsenkirchen Hbf})->content_like(qr{RE 11238})
-  ->content_like(qr{Linie 42})->content_like(qr{16.10.2018 ..:36})
-  ->content_like(qr{16.10.2018 ..:34})->content_like(qr{Huhu});
-
-$csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
-
-$t->post_ok(
-	'/journey/edit' => form => {
-		action          => 'save',
-		journey_id      => 1,
-		csrf_token      => $csrf_token,
-		from_name       => 'Münster(Westf)Hbf',
-		to_name         => 'Gelsenkirchen Hbf',
-		sched_departure => '16.10.2018 17:36',
-		rt_departure    => '16.10.2018 17:42',
-		sched_arrival   => '16.10.2018 18:34',
-		rt_arrival      => '16.10.2018 18:33',
-	}
-);
-
-$t->status_is(302)->header_is( location => '/journey/1' );
-
-$t->get_ok('/journey/1')->status_is(200)->content_like(qr{M.nster\(Westf\)Hbf})
-  ->content_like(qr{Gelsenkirchen Hbf})->content_like(qr{RE 11238})
+$t->get_ok('/journey/1')
+  ->status_is(200)
+  ->content_like(qr{M.nster\(Westf\)Hbf})
+  ->content_like(qr{Gelsenkirchen Hbf})
+  ->content_like(qr{RE 11238})
   ->content_like(qr{Linie 42})
-  ->content_like(qr{..:42\s*\(\+6,\s*Plan: ..:36\)})
-  ->content_like(qr{..:33\s*\(-1,\s*Plan: ..:34\)})
-  ->content_like(qr{ca[.] 62 km})->content_like(qr{Luftlinie: 62 km})
-  ->content_like(qr{73 km/h})->content_like(qr{Huhu})
+  ->content_like(qr{..:36})
+  ->content_like(qr{..:34})
+  ->content_like(qr{ca[.] 62 km})
+  ->content_like(qr{Luftlinie: 62 km})
+  ->content_like(qr{64 km/h})
+  ->content_like(qr{Huhu})
+  ->content_like(qr{Daten wurden manuell eingetragen});
+
+$t->post_ok(
+	'/journey/edit' => form => {
+		action     => 'edit',
+		journey_id => 1,
+	}
+);
+
+$t->status_is(200)->content_like(qr{M.nster\(Westf\)Hbf})
+  ->content_like(qr{Gelsenkirchen Hbf})->content_like(qr{RE 11238})
+  ->content_like(qr{Linie 42})->content_like(qr{2018-10-16T..:36})
+  ->content_like(qr{2018-10-16T..:34})->content_like(qr{Huhu});
+
+$csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+
+$t->post_ok(
+	'/journey/edit' => form => {
+		action          => 'save',
+		journey_id      => 1,
+		csrf_token      => $csrf_token,
+		from_name       => 'Münster(Westf)Hbf',
+		to_name         => 'Gelsenkirchen Hbf',
+		sched_departure => '2018-10-16T17:36',
+		rt_departure    => '2018-10-16T17:36',
+		sched_arrival   => '2018-10-16T18:34',
+		rt_arrival      => '2018-10-16T18:34',
+	}
+);
+
+$t->status_is(302)->header_is( location => '/journey/1' );
+
+$t->get_ok('/journey/1')
+  ->status_is(200)
+  ->content_like(qr{M.nster\(Westf\)Hbf})
+  ->content_like(qr{Gelsenkirchen Hbf})
+  ->content_like(qr{RE 11238})
+  ->content_like(qr{Linie 42})
+  ->content_like(qr{..:36})
+  ->content_like(qr{..:34})
+  ->content_like(qr{ca[.] 62 km})
+  ->content_like(qr{Luftlinie: 62 km})
+  ->content_like(qr{64 km/h})
+  ->content_like(qr{Huhu})
+  ->content_like(qr{Daten wurden manuell eingetragen});
+
+$t->post_ok(
+	'/journey/edit' => form => {
+		action     => 'edit',
+		journey_id => 1,
+	}
+);
+
+$t->status_is(200)->content_like(qr{M.nster\(Westf\)Hbf})
+  ->content_like(qr{Gelsenkirchen Hbf})->content_like(qr{RE 11238})
+  ->content_like(qr{Linie 42})->content_like(qr{2018-10-16T..:36})
+  ->content_like(qr{2018-10-16T..:34})->content_like(qr{Huhu});
+
+$csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+
+$t->post_ok(
+	'/journey/edit' => form => {
+		action          => 'save',
+		journey_id      => 1,
+		csrf_token      => $csrf_token,
+		from_name       => 'Münster(Westf)Hbf',
+		to_name         => 'Gelsenkirchen Hbf',
+		sched_departure => '2018-10-16T17:36',
+		rt_departure    => '2018-10-16T17:42',
+		sched_arrival   => '2018-10-16T18:34',
+		rt_arrival      => '2018-10-16T18:33',
+	}
+);
+
+$t->status_is(302)->header_is( location => '/journey/1' );
+
+$t->get_ok('/journey/1')
+  ->status_is(200)
+  ->content_like(qr{M.nster\(Westf\)Hbf})
+  ->content_like(qr{Gelsenkirchen Hbf})
+  ->content_like(qr{RE 11238})
+  ->content_like(qr{Linie 42})
+  ->content_like(qr{..:42 \s*\n*\s* \(\+6, \s*Plan: \s*\n*\s* ..:36\)}mx)
+  ->content_like(qr{..:33 \s*\n*\s* \( -1, \s*Plan: \s*\n*\s* ..:34\)}mx)
+  ->content_like(qr{ca[.] 62 km})
+  ->content_like(qr{Luftlinie: 62 km})
+  ->content_like(qr{73 km/h})
+  ->content_like(qr{Huhu})
   ->content_like(qr{Daten wurden manuell eingetragen});
 
 $t->app->pg->db->query('drop schema travelynx_test_12 cascade');
