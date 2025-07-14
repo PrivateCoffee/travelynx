@@ -83,17 +83,20 @@ $t->post_ok(
 		action          => 'save',
 		train           => 'RE 42 11238',
 		dep_station     => 'EMSTP',
-		sched_departure => '16.10.2018 17:36',
-		rt_departure    => '16.10.2018 17:35',
+		sched_departure => '2018-10-16T17:36',
+		rt_departure    => '2018-10-16T17:35',
 		arr_station     => 'EG',
-		sched_arrival   => '16.10.2018 18:34',
-		rt_arrival      => '16.10.2018 18:32',
+		sched_arrival   => '2018-10-16T18:34',
+		rt_arrival      => '2018-10-16T18:32',
 	}
 );
 $t->status_is(302)->header_is( location => '/journey/1' );
 
-$t->get_ok('/history/2018/10')->status_is(200)->content_like(qr{62 km})
-  ->content_like(qr{00:57 Stunden})->content_like(qr{nach Fahrplan: 00:58})
+$t->get_ok('/history/2018/10')
+  ->status_is(200)
+  ->content_like(qr{62 km})
+  ->content_like(qr{00:57 Stunden})
+  ->content_like(qr{nach Fahrplan: 00:58})
   ->content_like(qr{Bei Abfahrt: -00:01 Stunden})
   ->content_like(qr{Bei Ankunft: -00:02 Stunden});
 
