@@ -1,17 +1,17 @@
-const CACHE_NAME = 'static-cache-v96';
+const CACHE_NAME = 'static-cache-v98';
 const FILES_TO_CACHE = [
   '/favicon.ico',
   '/offline.html',
-  '/static/v96/css/light.min.css',
-  '/static/v96/css/dark.min.css',
-  '/static/v96/css/material-icons.css',
-  '/static/v96/fonts/MaterialIcons-Regular.woff2',
-  '/static/v96/fonts/MaterialIcons-Regular.woff',
-  '/static/v96/fonts/MaterialIcons-Regular.ttf',
-  '/static/v96/js/jquery-3.4.1.min.js',
-  '/static/v96/js/materialize.min.js',
-  '/static/v96/js/travelynx-actions.min.js',
-  '/static/v96/js/geolocation.min.js',
+  '/static/v98/css/light.min.css',
+  '/static/v98/css/dark.min.css',
+  '/static/v98/css/material-icons.css',
+  '/static/v98/fonts/MaterialIcons-Regular.woff2',
+  '/static/v98/fonts/MaterialIcons-Regular.woff',
+  '/static/v98/fonts/MaterialIcons-Regular.ttf',
+  '/static/v98/js/jquery-3.4.1.min.js',
+  '/static/v98/js/materialize.min.js',
+  '/static/v98/js/travelynx-actions.min.js',
+  '/static/v98/js/geolocation.min.js',
 ];
 
 self.addEventListener('install', (evt) => {
