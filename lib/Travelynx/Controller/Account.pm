@@ -50,7 +50,7 @@ sub send_registration_mail {
 	my $tos_url     = $self->url_for('tos')->to_abs->scheme('https');
 	my $imprint_url = $self->url_for('impressum')->to_abs->scheme('https');
 
-	my $body = "Hallo, ${user}!\n\n";
+	my $body = "Hallo!\n\n";
 	$body .= "Mit deiner E-Mail-Adresse (${email}) wurde ein Account bei\n";
 	$body .= "travelynx angelegt.\n\n";
 	$body

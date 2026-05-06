@@ -8,18 +8,21 @@ on:
     branches:
       - '*'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   perl:
-
-    runs-on: ubuntu-latest
-
     strategy:
+      max-parallel: 1
       matrix:
         perl-version:
-          - '5.30'
+          - '5.30-buster'
           - 'latest'
           - 'threaded'
 
+    runs-on: docker
     container:
       image: perl:${{ matrix.perl-version }}
 
@@ -35,6 +38,8 @@ jobs:
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
 
     steps:
+      - name: apt install nodejs
+        run: apt update && apt install -y nodejs
       - uses: actions/checkout@v2
         with:
           submodules: 'true'
@@ -45,7 +50,7 @@ jobs:
           rm -f cpanfile.snapshot
           cp .github/travelynx.conf travelynx.conf
       - name: Install PostgreSQL Client Library
-        run: apt install libpq-dev
+        run: apt install libpq-dev -y
       - name: Install Perl Dependencies
         run: curl -sL https://raw.githubusercontent.com/skaji/cpm/master/cpm | perl - install -g --show-build-log-on-failure
       - name: Run Tests

@@ -58,6 +58,7 @@ Session.vim
 # Temporary
 .netrwhist
 *~
+/output
 # Auto-generated tag files
 tags
 # Persistent undo
@@ -67,3 +68,10 @@ tags
 
 ### theme stuff ###
 sass/node_modules
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+venv/
